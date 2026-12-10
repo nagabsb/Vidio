@@ -27,7 +27,7 @@ function roomBG(ctx, t, cam) {
 }
 
 // HP + layar chat
-function phone(ctx, x, y, w, h, rot, screen, t) {
+function phone(ctx, x, y, w, h, rot, screen, t, lt) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
   rrect(ctx, -w / 2, -h / 2, w, h, w * .13);
   ctx.fillStyle = '#0f121e'; ctx.fill();
@@ -98,7 +98,7 @@ SHOTS.push({ start: 0, end: 7.0, tr: 'whip', draw(ctx, lt, t) {
   roomBG(ctx, t, cam);
   applyCam(ctx, cam, 1);
   drawStick(ctx, C(ME, { x: 340, y: 1250, s: 420, face: { eyes: 'normal', look: [.4, 0], mouth: 'flat' }, arms: { L: [.45, -.85], R: { ik: [.55, -.6] } } }));
-  phone(ctx, 730, 1120, 290, 580, -.1, 'chat', t);
+  phone(ctx, 730, 1120, 290, 580, -.1, 'chat', t, lt);
   const a = kf(lt, [[.5, 0], [1.0, 1, backOut]]);
   ctx.save(); ctx.globalAlpha = a;
   text(ctx, '3 BULAN', 540, 480, 130, '#f2b52a', '#12060a', 12, 'Poppins', 700);
@@ -112,7 +112,7 @@ SHOTS.push({ start: 7.0, end: 14.0, tr: 'whip', draw(ctx, lt, t) {
   const cam = { x: 540 + hh[0], y: 920 + hh[1], z: 1.15, r: 0 };
   roomBG(ctx, t, cam);
   applyCam(ctx, cam, 1);
-  phone(ctx, 540, 920, 600, 1180, Math.sin(lt * .6) * .015, 'excuse', t);
+  phone(ctx, 540, 920, 600, 1180, Math.sin(lt * .6) * .015, 'excuse', t, lt);
 } });
 
 // 3 — tes 1 kalimat
@@ -134,7 +134,7 @@ SHOTS.push({ start: 19.0, end: 28.0, tr: 'whip', draw(ctx, lt, t) {
   const cam = { x: 540 + hh[0], y: 930 + hh[1], z: 1.1, r: 0 };
   roomBG(ctx, t, cam);
   applyCam(ctx, cam, 1);
-  phone(ctx, 540, 930, 600, 1180, 0, 'send', t);
+  phone(ctx, 540, 930, 600, 1180, 0, 'send', t, lt);
 } });
 
 // 5 — tiga tanda
