@@ -13,3 +13,13 @@ reels/*/episodes/*/audio/
 reels/*/episodes/*/out/
 reels/*/episodes/*/stills/
 reels/*/episodes/*/rec/*.mp3
+
+# nagabook-video: hasil rakit & render dibuat ulang, jangan di-commit
+proyek/*/index.html
+proyek/*/gsap.min.js
+proyek/*/three.min.js
+proyek/*/*.mp4
+proyek/*/.potret/
+proyek/*/lembar*.jpg
+proyek/*/.video-sunyi.mp4
+proyek/*/.mix.m4a*
