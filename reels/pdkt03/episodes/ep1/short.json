@@ -114,42 +114,42 @@
   {
    "scene": "hook",
    "say": "Lo udah PDKT tiga bulan. Tapi belum pernah ketemu sekali pun.",
-   "cap": "udah 3 bulan, belum *ketemu*"
+   "cap": null
   },
   {
    "scene": "alasan",
    "say": "Tiap lo ajak, selalu ada alasan. Lagi sibuk. Belum siap. Nanti aja.",
-   "cap": "selalu ada *alasan*"
+   "cap": null
   },
   {
    "scene": "tes",
    "say": "Ini cara ngetes dia serius atau nggak. Cuma butuh satu kalimat.",
-   "cap": "tes 1 *kalimat*"
+   "cap": null
   },
   {
    "scene": "kirim",
    "say": "Kirim gini. Sabtu pagi aku ke coffee shop deket kantor kamu. Ikut nggak? Nggak usah lama, satu jam aja.",
-   "cap": "kirim *gini*"
+   "cap": null
   },
   {
    "scene": "tanda",
    "say": "Perhatiin tiga hal. Dia nawarin waktu lain? Serius. Dia jawab nanti aja lagi? Nggak. Dia diem aja? Jawabannya udah jelas.",
-   "cap": "3 *tanda*"
+   "cap": null
   },
   {
    "scene": "aturan",
    "say": "Dan ini yang paling penting. Jangan ajak dua kali. Satu kali cukup.",
-   "cap": "jangan ajak *2x*"
+   "cap": null
   },
   {
    "scene": "insight",
    "say": "Orang yang mau, nyari waktu. Orang yang nggak, nyari alasan.",
-   "cap": "nyari *waktu*"
+   "cap": null
   },
   {
    "scene": "cta",
    "say": "Follow buat tips PDKT lain yang nggak bikin lo nunggu terus.",
-   "cap": "follow buat *tips* lain"
+   "cap": null
   }
  ]
 }

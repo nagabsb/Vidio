@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: write
 
 jobs:
   render:
@@ -54,6 +55,8 @@ jobs:
         env:
           CHROME_PATH: /usr/bin/google-chrome
           WORKERS: 4
+          CRF: '20'
+          MAXRATE: '8M'
         run: |
           EP="${{ github.event.inputs.episode }}"
           MODE="${{ github.event.inputs.mode }}"
@@ -68,6 +71,16 @@ jobs:
           name: short-${{ github.run_number }}
           path: |
             ${{ github.event.inputs.episode }}/out/*.mp4
-            ${{ github.event.inputs.episode }}/stills/*.png
-          retention-days: 14
+          retention-days: 1
           if-no-files-found: warn
+
+      # hapus semua artifact lama supaya storage tidak menumpuk
+      - name: Purge old artifacts
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          RID="${{ github.run_id }}"
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            --jq ".artifacts[] | select(.workflow_run.id != $RID) | .id" \
+            | while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id" && echo "deleted $id"; done

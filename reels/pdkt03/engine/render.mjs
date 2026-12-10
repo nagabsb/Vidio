@@ -142,7 +142,7 @@ if (mode === 'still') {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-i', '-',
     '-i', AUDIO, // master quality: lossless PNG frames, x264 CRF 10, BT.709 tags, AAC 320k (platforms re-encode, a rich source loses less)
     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv',
-    '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '10', '-maxrate', '20M', '-bufsize', '40M', '-profile:v', 'high',
+    '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', process.env.CRF || '18', '-maxrate', process.env.MAXRATE || '10M', '-bufsize', '20M', '-profile:v', 'high',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
 

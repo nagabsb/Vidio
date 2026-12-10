@@ -166,7 +166,7 @@ window.buildEpisode = (world, S) => {
     return d;
   }
   function watermark(sc) {
-    const d = ov(sc, '', 'left:0;right:0;top:1700px;text-align:center;font:600 26px Inter,sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.55);text-transform:lowercase');
+    const d = ov(sc, '', 'left:0;right:0;top:1795px;text-align:center;font:600 24px Inter,sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.55);text-transform:lowercase');
     d.textContent = 'pdkt rebel';
   }
 
@@ -239,7 +239,7 @@ window.buildEpisode = (world, S) => {
       E('text', { x: 260, y: y + 78, fill: '#dfe4f5', 'font-family': 'Inter, sans-serif', 'font-size': 38, 'font-weight': 700 }, gg).textContent = r[0];
       E('text', { x: 260, y: y + 138, fill: r[2], 'font-family': 'Anton,Impact,sans-serif', 'font-size': 52 }, gg).textContent = r[1];
     });
-    guy(sc.cam, 540, 1740, 0.72, { eyes: 'squint', mouth: 'flat' });
+    guy(sc.cam, 540, 1660, 0.62, { eyes: 'squint', mouth: 'flat' });
     watermark(sc);
   }
 
