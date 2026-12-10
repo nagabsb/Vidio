@@ -11,6 +11,10 @@ on:
         description: 'full | sheet | still'
         required: false
         default: 'full'
+      times:
+        description: 'untuk mode still: daftar detik, misal "1 7 13"'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -61,8 +65,13 @@ jobs:
           EP="${{ github.event.inputs.episode }}"
           MODE="${{ github.event.inputs.mode }}"
           MODE="${MODE:-full}"
+          TIMES="${{ github.event.inputs.times }}"
           cd "$EP"
-          node ../../engine/render.mjs . "$MODE" 2>&1 | tail -40
+          if [ "$MODE" = "still" ]; then
+            node ../../engine/render.mjs . still ${TIMES:-1 7 13 20 27 35 41 47} 2>&1 | tail -40
+          else
+            node ../../engine/render.mjs . "$MODE" 2>&1 | tail -40
+          fi
 
       - name: Upload MP4
         if: always()
@@ -71,6 +80,7 @@ jobs:
           name: short-${{ github.run_number }}
           path: |
             ${{ github.event.inputs.episode }}/out/*.mp4
+            ${{ github.event.inputs.episode }}/stills/*.png
           retention-days: 1
           if-no-files-found: warn
 
