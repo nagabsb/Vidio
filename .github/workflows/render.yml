@@ -97,6 +97,22 @@ jobs:
           REEL="${{ github.event.inputs.reel }}"
           bash skills/stick-figure/engine/make.sh "reels/$REEL"
 
+
+      - name: Show render logs on failure
+        if: failure()
+        run: |
+          REEL="${{ github.event.inputs.reel }}"
+          echo "=== seg logs ==="
+          for f in reels/$REEL/seg/log*.txt; do
+            [ -f "$f" ] || continue
+            echo "--- $f ---"
+            tail -60 "$f"
+          done
+          echo "=== shots count ==="
+          grep -c "SHOTS.push" reels/$REEL/web/shots.js || true
+          echo "=== seg files ==="
+          ls -la reels/$REEL/seg/ || true
+
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
