@@ -1,0 +1,9 @@
+node_modules/
+kit/models/
+kit/.venv/
+kit/vendor/
+reels/*/seg/
+reels/*/stills/
+reels/*/audio/*.wav
+reels/*/*.mp4
+reels/*/silent.mp4

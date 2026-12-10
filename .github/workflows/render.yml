@@ -1,0 +1,105 @@
+name: Render Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      reel:
+        description: 'Folder reel di dalam reels/ (misal: pirate)'
+        required: true
+        default: 'pirate'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg unzip
+
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: kit/node_modules
+          key: node-${{ hashFiles('kit/package.json') }}
+
+      - name: Cache voice models
+        uses: actions/cache@v4
+        with:
+          path: kit/models
+          key: voice-models-v1
+
+      - name: Cache python venv
+        uses: actions/cache@v4
+        with:
+          path: kit/.venv
+          key: venv-v1
+
+      - name: Install kit dependencies
+        run: |
+          cd kit
+          npm install --silent --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Fetch GSAP
+        run: |
+          mkdir -p kit/vendor
+          if [ ! -s kit/vendor/gsap.min.js ]; then
+            curl -fsL --retry 3 -o kit/vendor/gsap.min.js \
+              https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js
+          fi
+          ls -la kit/vendor/
+
+      - name: Setup python venv for voice
+        run: |
+          if [ ! -x kit/.venv/bin/python ]; then
+            python3 -m venv kit/.venv
+            kit/.venv/bin/pip install -q --upgrade pip
+            kit/.venv/bin/pip install -q numpy scipy soundfile kokoro-onnx sherpa-onnx
+          fi
+
+      - name: Download voice models
+        run: |
+          mkdir -p kit/models
+          K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -s kit/models/kokoro-v1.0.onnx ] || curl -fsL --retry 3 -o kit/models/kokoro-v1.0.onnx "$K/kokoro-v1.0.onnx"
+          [ -s kit/models/voices-v1.0.bin ] || curl -fsL --retry 3 -o kit/models/voices-v1.0.bin "$K/voices-v1.0.bin"
+          P=sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8
+          if [ ! -s "kit/models/$P/tokens.txt" ]; then
+            curl -fsL --retry 3 -o /tmp/p.tar.bz2 \
+              "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/$P.tar.bz2"
+            rm -rf /tmp/p && mkdir -p /tmp/p && tar xjf /tmp/p.tar.bz2 -C /tmp/p
+            rm -rf "kit/models/$P" && mv "/tmp/p/$P" "kit/models/$P"
+          fi
+          du -sh kit/models
+
+      - name: Render reel
+        env:
+          WORKERS: 4
+        run: |
+          REEL="${{ github.event.inputs.reel }}"
+          bash skills/stick-figure/engine/make.sh "reels/$REEL"
+
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-${{ github.event.inputs.reel }}
+          path: reels/${{ github.event.inputs.reel }}/*.mp4
+          retention-days: 14
