@@ -7,3 +7,9 @@ reels/*/stills/
 reels/*/audio/*.wav
 reels/*/*.mp4
 reels/*/silent.mp4
+
+# cartoon-shorts: keep sources, drop generated media
+reels/*/episodes/*/audio/
+reels/*/episodes/*/out/
+reels/*/episodes/*/stills/
+reels/*/episodes/*/rec/*.mp3

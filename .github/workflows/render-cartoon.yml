@@ -1,0 +1,73 @@
+name: Render Cartoon Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Path episode, misal reels/pdkt03/episodes/ep1'
+        required: true
+        default: 'reels/pdkt03/episodes/ep1'
+      mode:
+        description: 'full | sheet | still'
+        required: false
+        default: 'full'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ffmpeg, Chrome, fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+          sudo apt-get install -y -qq /tmp/chrome.deb
+          google-chrome --version
+
+      - name: Python deps
+        run: python3 -m pip install -q --upgrade pip numpy
+
+      - name: Build timeline from voice clips
+        run: |
+          EP="${{ github.event.inputs.episode }}"
+          cd "$EP"
+          python3 ../../engine/audio.py . 2>&1 | tail -30
+
+      - name: Render
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+          WORKERS: 4
+        run: |
+          EP="${{ github.event.inputs.episode }}"
+          MODE="${{ github.event.inputs.mode }}"
+          MODE="${MODE:-full}"
+          cd "$EP"
+          node ../../engine/render.mjs . "$MODE" 2>&1 | tail -40
+
+      - name: Upload MP4
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_number }}
+          path: |
+            ${{ github.event.inputs.episode }}/out/*.mp4
+            ${{ github.event.inputs.episode }}/stills/*.png
+          retention-days: 14
+          if-no-files-found: warn

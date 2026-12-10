@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>PDKT 3 bulan belum ketemu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;700;800&display=block">
+<link rel="stylesheet" href="../../engine/core.css">
+<style>
+:root{--ink:#141018;--paper:#fbf3e4;--gold:#ffd23f;--red:#e8343d;--sky:#3fa9f5;--green:#3fbf6a}
+#v{background:#141d33}
+#cap{top:1340px;font:400 82px/1.02 Anton,Impact,sans-serif}
+#cap b{color:var(--gold)}
+#tag{display:none}
+</style>
+</head>
+<body>
+<div id="v">
+  <div id="world"></div>
+  <div id="flash"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div id="cap"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="../../engine/core.js"></script>
+<script src="scenes.js"></script>
+<script>
+Short.start(async () => buildEpisode(document.getElementById('world'), Short),
+  {fonts: ['400 100px Anton', '700 40px Inter', '800 40px Inter']});
+</script>
+</body>
+</html>

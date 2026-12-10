@@ -93,9 +93,17 @@ jobs:
       - name: Render reel
         env:
           WORKERS: 4
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVEN_VOICE_ID: XotCjwyXKZut9iYp5lQ8
+          ELEVEN_MODEL: eleven_v3
+          ELEVEN_STABILITY: "0.42"
+          ELEVEN_STYLE: "0.45"
         run: |
           REEL="${{ github.event.inputs.reel }}"
-          bash skills/stick-figure/engine/make.sh "reels/$REEL"
+          VOICE="${{ github.event.inputs.voice }}"
+          VOICE="${VOICE:-elevenlabs}"
+          echo "voice mode: $VOICE"
+          bash skills/stick-figure/engine/make.sh "reels/$REEL" "$VOICE"
 
 
       - name: Show render logs on failure

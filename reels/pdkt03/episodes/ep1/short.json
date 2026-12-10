@@ -1,0 +1,155 @@
+{
+ "title": "PDKT 3 bulan belum ketemu",
+ "lang": "id",
+ "voice": {
+  "engine": "file",
+  "dir": "rec",
+  "tempo": 1.0
+ },
+ "lead": 0.35,
+ "gap": 0.18,
+ "scene_gap": 0.3,
+ "end_hold": 2.4,
+ "music_gain": 0.26,
+ "fx_gain": 0.42,
+ "amb_gain": 0.22,
+ "score": [
+  [
+   "hook",
+   "groove",
+   0.5
+  ],
+  [
+   "alasan",
+   "tense",
+   0.6
+  ],
+  [
+   "tes",
+   "rise",
+   0.7
+  ],
+  [
+   "kirim",
+   "groove",
+   0.7
+  ],
+  [
+   "tanda",
+   "tense",
+   0.8
+  ],
+  [
+   "aturan",
+   "drop",
+   0.8
+  ],
+  [
+   "insight",
+   "warm",
+   0.7
+  ],
+  [
+   "cta",
+   "triumph",
+   0.9
+  ]
+ ],
+ "sfx": [
+  [
+   "0.05",
+   "pop",
+   0.5
+  ],
+  [
+   "L0%40",
+   "tick",
+   0.4
+  ],
+  [
+   "L1%50",
+   "pop",
+   0.4
+  ],
+  [
+   "L2+0.1",
+   "riser",
+   0.5
+  ],
+  [
+   "L3%70",
+   "pop",
+   0.5
+  ],
+  [
+   "L4%20",
+   "tick",
+   0.45
+  ],
+  [
+   "L4%50",
+   "tick",
+   0.45
+  ],
+  [
+   "L4%78",
+   "tick",
+   0.45
+  ],
+  [
+   "L5+0.05",
+   "impact",
+   0.7
+  ],
+  [
+   "L7+0.05",
+   "sparkle",
+   0.5
+  ]
+ ],
+ "no_whoosh": [
+  "hook"
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "say": "Lo udah PDKT tiga bulan. Tapi belum pernah ketemu sekali pun.",
+   "cap": "udah 3 bulan, belum *ketemu*"
+  },
+  {
+   "scene": "alasan",
+   "say": "Tiap lo ajak, selalu ada alasan. Lagi sibuk. Belum siap. Nanti aja.",
+   "cap": "selalu ada *alasan*"
+  },
+  {
+   "scene": "tes",
+   "say": "Ini cara ngetes dia serius atau nggak. Cuma butuh satu kalimat.",
+   "cap": "tes 1 *kalimat*"
+  },
+  {
+   "scene": "kirim",
+   "say": "Kirim gini. Sabtu pagi aku ke coffee shop deket kantor kamu. Ikut nggak? Nggak usah lama, satu jam aja.",
+   "cap": "kirim *gini*"
+  },
+  {
+   "scene": "tanda",
+   "say": "Perhatiin tiga hal. Dia nawarin waktu lain? Serius. Dia jawab nanti aja lagi? Nggak. Dia diem aja? Jawabannya udah jelas.",
+   "cap": "3 *tanda*"
+  },
+  {
+   "scene": "aturan",
+   "say": "Dan ini yang paling penting. Jangan ajak dua kali. Satu kali cukup.",
+   "cap": "jangan ajak *2x*"
+  },
+  {
+   "scene": "insight",
+   "say": "Orang yang mau, nyari waktu. Orang yang nggak, nyari alasan.",
+   "cap": "nyari *waktu*"
+  },
+  {
+   "scene": "cta",
+   "say": "Follow buat tips PDKT lain yang nggak bikin lo nunggu terus.",
+   "cap": "follow buat *tips* lain"
+  }
+ ]
+}

@@ -1,10 +1,26 @@
 // ---------- PDKT 02: "PDKT 3 bulan, nggak pernah ketemu" ----------
 // Solusi konkret + CTA follow. 8 kalimat -> 8 shot.
 
-const ME = { cols: PAL.blue, dotCol: '#fff' };
-const HER = { cols: PAL.purple, dotCol: '#fff' };
+const ME = { cols: PAL.blue, dotCol: '#fff', hat: 'none' };
+const HER = { cols: PAL.purple, dotCol: '#fff', hat: 'none' };
 const C = (base, extra) => Object.assign({}, base, extra);
 const handheld = (t, a = 3) => shake(t * .35, a, 1, 2);
+
+// teks multi-baris di dalam kotak
+function wrapText(ctx, str, x, y, maxW, size, fill, weight, lh) {
+  ctx.font = `${weight} ${size}px Poppins`;
+  const words = str.split(' ');
+  const lines = []; let cur = '';
+  for (const w of words) {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  lines.forEach((l, i) => text(ctx, l, x, y + i * lh, size, fill, null, 0, 'Poppins', weight));
+  return lines.length;
+}
+
 
 function roomBG(ctx, t, cam) {
   const g = ctx.createLinearGradient(0, -400, 0, 2200);
@@ -76,9 +92,9 @@ function phone(ctx, x, y, w, h, rot, screen, t, lt) {
     // pesan ajakan diketik lalu terkirim
     const typed = 'Sabtu pagi aku ke coffee shop deket kantor kamu. Ikut nggak?';
     const n = Math.floor(clamp(lt / 1.6) * typed.length);
-    rrect(ctx, R - bw * .95, -sh * .18, bw * .95, bh * 2.6, bh * .45);
+    rrect(ctx, R - bw * .95, -sh * .18, bw * .95, bh * 3.4, bh * .45);
     ctx.fillStyle = '#2f6cd4'; ctx.fill();
-    text(ctx, typed.slice(0, n), R - bw * .48, -sh * .10, sw * .062, '#eaf0ff', null, 0, 'Poppins', 500);
+    wrapText(ctx, typed.slice(0, n), R - bw * .90, -sh * .13, bw * .80, sw * .060, '#eaf0ff', 500, sw * .075);
     if (n >= typed.length) {
       const a = kf(lt, [[2.0, 0], [2.3, 1, backOut]]);
       ctx.save(); ctx.globalAlpha = a;

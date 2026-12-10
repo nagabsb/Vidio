@@ -79,7 +79,7 @@ function drawStick(ctx, o) {
     if (o.blush) { ellipse(ctx, hx - .1, hy + .06, .035, .02); ellipse(ctx, hx + .1, hy + .06, .035, .02); ctx.fillStyle = 'rgba(240,120,120,.35)'; ctx.fill(); }
   }
   // hat
-  const hat = o.hat || 'bandana';
+  const hat = o.hat === 'none' ? null : (o.hat || 'bandana');
   if (!sil) {
     if (hat === 'bandana') drawBandana(ctx, hx, hy, hr, o.hatCol || '#d8312b', o.dotCol || '#fff', lw);
     else if (hat === 'sailor') drawSailorHat(ctx, hx, hy, hr, lw);
