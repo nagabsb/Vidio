@@ -262,10 +262,13 @@ window.buildEpisode = (world, S) => {
   // ---------------------------------------------------------------- teks
   // subtitle di bawah karakter
   function sub(sc, l1, l2, at) {
+    // at = "L0+.2" ; at2 = "L0+.32"
+    const m = /^L(\d+)(?:([+-])([\d.]+))?$/.exec(at);
+    const at2 = m ? `L${m[1]}${m[2] || '+'}${(parseFloat(m[3] || 0) + .12).toFixed(2)}` : at;
     const d = ov(sc, '', `left:50px;right:50px;top:1600px;text-align:center;font:400 78px/1.06 Anton,Impact,sans-serif;text-transform:lowercase;letter-spacing:.01em;color:#fff;-webkit-text-stroke:15px ${INK};paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))`, `slam@${at}`);
     d.textContent = l1;
     if (l2) {
-      const d2 = ov(sc, '', `left:50px;right:50px;top:1692px;text-align:center;font:400 62px/1.06 Anton,Impact,sans-serif;text-transform:lowercase;color:#ffd23f;-webkit-text-stroke:13px ${INK};paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))`, `slam@${at}+.12`);
+      const d2 = ov(sc, '', `left:50px;right:50px;top:1692px;text-align:center;font:400 62px/1.06 Anton,Impact,sans-serif;text-transform:lowercase;color:#ffd23f;-webkit-text-stroke:13px ${INK};paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))`, `slam@${at2}`);
       d2.textContent = l2;
     }
     return d;
