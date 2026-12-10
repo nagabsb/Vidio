@@ -167,7 +167,7 @@ window.buildEpisode = (world, S) => {
   }
   function watermark(sc) {
     const d = ov(sc, '', 'left:0;right:0;top:1795px;text-align:center;font:600 24px Inter,sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.55);text-transform:lowercase');
-    d.textContent = 'pdkt rebel';
+    d.textContent = 'nagabook.id';
   }
 
   // ---- SCENE 1: hook
